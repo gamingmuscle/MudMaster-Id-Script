@@ -7,7 +7,7 @@
 /ac {^It is surrounded by a faint, green aura.}{/var {IdDays}{$IdDays FNT}{IdScript}}{IdScript}
 /ac {^It is surrounded by a bright, green aura.}{/var {IdDays}{$IdDays BRT}{IdScript}}{IdScript}
 /ac {^Available Weight: %0 stones}{/var {IdStats}{WGHT($0)}{IdScript}}{IdScript}
-/ac {Damage Dice of %0d%1}{/var {IdDam}{ $0d$1 AVG:@Math(($0*$1+$0)/2)}{IdScript}
+/ac {Damage Dice of %0d%1}{/if {@WordCount($1) == 1}{/var {IdDam}{ $0d$1 AVG:@Math(($0*$1+$0)/2)}{IdScript}}{/var tmp @Word($1,1);/var {IdDam}{ $0d$tmp AVG:@Math(($0*$tmp+$0)/2)}{IdScript}}}{IdScript}
 /ac {^Damage Dice of %0d%1 and modifies missile damage by %2}{/var {IdDam}{ $0d$1 AVG:@Math(($0*$1+$0)/2)}{IdScript}
 /ac {Level Restriction: %0}{/var {IdLevel}{$0}{IdScript}}{IdScript}
 /ac {ANTI-EVIL}{/var {IdAtts}{$IdAtts AE}{IdScript}}{IdScript}
@@ -26,4 +26,6 @@
 /al {#IdReset}{/empty {IdStats};/empty {IdAtts};/empty {IdDam};/empty {IdStats};/empty {IdDays}}{IdScript}
 /al {clid}{#IDString cl}{IdScript}
 /al {sid}{#IDString say}{IdScript}
+/al {tid}{#IDString town}{IdScript}
+/al {chid}{#IDString /chata}{IdScript}
 /al {#IDString %0}{$0 $IdName (@RTrim(@LTrim($IdLoc))) LV:$IdLevel [@RTrim(@LTrim($IdAtts))] Days:$IdDays$IdDam @LTrim($IdStats)}{IdScript}
